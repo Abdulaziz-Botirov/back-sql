@@ -5,8 +5,8 @@ const validateUser = (user) => {
     name: Joi.string().min(3).required(),
     email: Joi.string().email().required(),
     password: Joi.string().min(6).required(),
-    customer_id: Joi.number().optional(),
-    car_id: Joi.number().optional(),
+    customer_id: Joi.number().optional().integer(),
+    car_id: Joi.number().optional().integer(),
   });
   return schema.validate(user);
 };

@@ -6,8 +6,8 @@ const setupSwagger = require("./swagger/swagger");
 
 // Import routes
 const userRouter = require("./routes/user.route");
-const customerRoute = require("./routes/customer.route");
-const carRoute = require("./routes/car.route");
+const customers = require("./routes/customer.route");
+const cars = require("./routes/car.route");
 
 dotenv.config();
 
@@ -19,8 +19,10 @@ app.use(cors());
 
 // Routes
 app.use("/users", userRouter);
-app.use("/customers", customerRoute);
-const carRoute = require("./routes/car.route");
+app.use("/customers", customers);
+app.use("/cars", cars);
+
+
 
 
 // Swagger

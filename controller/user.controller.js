@@ -1,8 +1,5 @@
-const { Car } = require("../models/carSchema");
-const { Customer } = require("../models/customerSchema");
-const { User } = require("../models/");
+const { User,Car,Customer } = require("../models/");
 const { validateUser } = require("../validation/userValidation"); 
-const { Op } = require("sequelize");
 
 exports.createUser = async (req, res) => {
     try {
@@ -33,11 +30,11 @@ exports.getUserById = async (req, res) => {
         const user = await User.findByPk(req.params.id, {
             include: [
                 {
-                    model:Customer,
+                    model: Customer,
                     as: 'customer'
                 },
                 {
-                    model:Car,
+                    model: Car,
                     as: 'car'
                 }
             ]
@@ -48,6 +45,11 @@ exports.getUserById = async (req, res) => {
         res.status(500).send({ message: error.message });
     }
 };
+
+
+
+
+
 
 
 exports.updateUser = async (req, res) => {

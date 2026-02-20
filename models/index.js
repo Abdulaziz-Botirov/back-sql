@@ -5,6 +5,7 @@ const User = require("./userSchema")(sequelize, Sequelize);
 const Customer = require("./customerSchema")(sequelize, Sequelize); 
 const Car = require("./carSchema")(sequelize, Sequelize); 
 
+
 User.associate(sequelize.models);
 Customer.associate(sequelize.models);
 Car.associate(sequelize.models);

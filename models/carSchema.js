@@ -30,8 +30,8 @@ module.exports = (sequelize, DataTypes) => {
     Car.associate = models => {
       
       Car.hasMany(models.Customer, {
-          forignKey: 'car_id',
-          as: 'user_car'
+        foreignKey: 'car_id',
+        as: 'car',
       })
   }
 
